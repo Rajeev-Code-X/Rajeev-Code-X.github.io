@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,45 +5,204 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rajeev Kumar | Data Science & AI Portfolio</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 20px; line-height: 1.6; }
-    .container { max-width: 800px; margin: auto; }
-    header { text-align: center; padding: 50px 0; }
-    h1 { color: #38bdf8; margin-bottom: 5px; }
-    .subtitle { color: #94a3b8; font-size: 0.95rem; margin-top: 0; }
-    .tag { background: #1e293b; color: #38bdf8; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; display: inline-block; margin: 5px; }
-    a.btn { display: inline-block; margin-top: 20px; margin-right: 10px; padding: 10px 20px; background: #38bdf8; color: #0f172a; text-decoration: none; border-radius: 6px; font-weight: bold; }
-    a.btn-outline { background: transparent; color: #38bdf8; border: 1px solid #38bdf8; }
-    footer { text-align: center; padding: 30px 0; color: #94a3b8; border-top: 1px solid #1e293b; margin-top: 40px; }
-    footer a { color: #38bdf8; text-decoration: none; margin: 0 10px; }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; line-height: 1.6; }
+    
+    /* Sticky Navigation Bar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1e293b;
+      padding: 14px 20px;
+    }
+    .nav-container {
+      max-width: 850px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { color: #38bdf8; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: #38bdf8; }
+
+    .container { max-width: 850px; margin: auto; padding: 0 20px; }
+
+    /* Hero Section & Profile Photo */
+    header { text-align: center; padding: 55px 0 45px; border-bottom: 1px solid #1e293b; }
+    .avatar {
+      width: 125px;
+      height: 125px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      margin-bottom: 18px;
+      background-color: #1e293b;
+    }
+    h1 { color: #38bdf8; margin: 0 0 8px; font-size: 2.2rem; }
+    .role { font-size: 1.15rem; color: #f8fafc; margin: 0 0 6px; font-weight: 500; }
+    .subtitle { color: #94a3b8; font-size: 0.95rem; margin: 0; }
+
+    /* Buttons with Hover Glow */
+    .btn-group { margin-top: 28px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    a.btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #38bdf8;
+      color: #0f172a;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.25s ease;
+    }
+    a.btn:hover {
+      background: #7dd3fc;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+    }
+    a.btn-outline { background: transparent; color: #38bdf8; border: 1.5px solid #38bdf8; }
+    a.btn-outline:hover { background: #38bdf8; color: #0f172a; }
+
+    /* Sections */
+    section { padding: 45px 0; border-bottom: 1px solid #1e293b; }
+    h2 { color: #f8fafc; font-size: 1.45rem; margin: 0 0 22px; border-left: 4px solid #38bdf8; padding-left: 12px; }
+
+    /* Categorized Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .skill-box { background: #1e293b; padding: 18px; border-radius: 12px; border: 1px solid #334155; }
+    .skill-box h3 { color: #38bdf8; font-size: 1rem; margin: 0 0 12px; }
+    .tag {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin: 4px 3px;
+      border: 1px solid #334155;
+      transition: all 0.25s ease;
+    }
+    .tag:hover {
+      border-color: #38bdf8;
+      color: #38bdf8;
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Timeline (Education & Certifications) */
+    .timeline { border-left: 2px solid #38bdf8; padding-left: 20px; margin-left: 8px; }
+    .timeline-item { position: relative; margin-bottom: 24px; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+    .timeline-item h3 { margin: 0 0 4px; color: #f8fafc; font-size: 1.05rem; }
+    .timeline-meta { color: #38bdf8; font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; }
+    .timeline-item p { margin: 0; color: #94a3b8; font-size: 0.92rem; }
+
+    /* Footer */
+    footer { text-align: center; padding: 35px 0; color: #94a3b8; }
+    footer a { color: #38bdf8; text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Hi, I'm Rajeev Kumar 👋</h1>
-      <p>Aspiring Data Scientist & AI/ML Engineer</p>
-      <p class="subtitle">B.Tech CSE (Data Science) • HRIT University, Ghaziabad</p>
-      
-      <div style="margin-top: 20px;">
-        <span class="tag">Python</span>
-        <span class="tag">SQL</span>
-        <span class="tag">Power BI</span>
-        <span class="tag">Excel</span>
-        <span class="tag">Machine Learning</span>
-        <span class="tag">Data Analytics</span>
-      </div>
 
-      <div style="margin-top: 25px;">
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="nav-container">
+      <a href="#about" class="logo">Rajeev.dev</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Hero / About Section -->
+    <header id="about">
+      <!-- Apni photo upload karke src="profile.jpg" rakhein -->
+      <img src="https://ui-avatars.com" alt="Rajeev Kumar" class="avatar" />
+      
+      <h1>Hi, I'm Rajeev Kumar 👋</h1>
+      <p class="role">Aspiring Data Scientist & AI/ML Engineer</p>
+      <p class="subtitle">B.Tech CSE (Data Science) • HRIT University, Ghaziabad</p>
+
+      <div class="btn-group">
         <a class="btn" href="https://linkedin.com" target="_blank">LinkedIn Profile</a>
         <a class="btn btn-outline" href="https://github.com" target="_blank">GitHub Profile</a>
+        <a class="btn btn-outline" href="Rajeev_Kumar_Resume.pdf" download="Rajeev_Kumar_Resume.pdf">📄 Download Resume (PDF)</a>
       </div>
     </header>
 
-    <footer>
+    <!-- Categorized Skills Section -->
+    <section id="skills">
+      <h2>🛠️ Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Languages & Databases</h3>
+          <span class="tag">Python</span>
+          <span class="tag">SQL</span>
+        </div>
+
+        <div class="skill-box">
+          <h3>Data Analysis & BI</h3>
+          <span class="tag">Power BI</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+        </div>
+
+        <div class="skill-box">
+          <h3>Machine Learning & AI</h3>
+          <span class="tag">Scikit-Learn</span>
+          <span class="tag">TensorFlow / PyTorch</span>
+          <span class="tag">NLP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications Timeline -->
+    <section id="education">
+      <h2>🎓 Education & Certifications</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>B.Tech in Computer Science & Engineering (Data Science)</h3>
+          <div class="timeline-meta">HRIT University, Ghaziabad • Pursuing</div>
+          <p>Focused on Machine Learning, Statistical Analysis, Database Management, and AI systems.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Data Science & Machine Learning Certification</h3>
+          <div class="timeline-meta">Coursera / Kaggle / NPTEL • Completed</div>
+          <p>Hands-on training in predictive modeling, exploratory data analysis, and data visualization.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <footer id="contact">
+      <p>Let's connect for internships, projects, or collaborations!</p>
       <p>Contact: <a href="mailto:rajeevthakurkumar11@gmail.com">rajeevthakurkumar11@gmail.com</a></p>
     </footer>
   </div>
+
 </body>
 </html>
-
-    
